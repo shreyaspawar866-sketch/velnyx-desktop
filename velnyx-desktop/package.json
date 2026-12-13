@@ -1,0 +1,34 @@
+{
+  "name": "velnyx-desktop",
+  "version": "1.0.0",
+  "description": "Velnyx AI Voice Assistant by Shreyas Pawar",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "com.shreyaspawar.velnyx",
+    "productName": "Velnyx",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "shreyaspawar866-sketch",
+        "repo": "velnyx-desktop"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}
