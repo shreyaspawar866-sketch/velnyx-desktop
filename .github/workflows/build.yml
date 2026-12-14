@@ -1,4 +1,4 @@
-name: Build Velnyx Installers
+name: Build Velnyx Lightweight Installers
 
 on:
   push:
@@ -20,13 +20,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
       - run: npm install
-      - run: npx electron-builder --publish never
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.yml
+      - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Velnyx ${{ github.ref_name }}"
+          releaseDraft: false
+          prerelease: false
