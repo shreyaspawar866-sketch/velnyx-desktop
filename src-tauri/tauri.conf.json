@@ -1,0 +1,23 @@
+{
+  "productName": "Velnyx",
+  "version": "1.0.2",
+  "identifier": "com.shreyaspawar.velnyx",
+  "build": {
+    "frontendDist": "../"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Velnyx AI",
+        "width": 460,
+        "height": 740,
+        "resizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg"],
+    "icon": ["../icon.png"]
+  }
+}
