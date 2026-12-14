@@ -3,275 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velnyx AI Assistant</title>
+  <title>Velnyx AI — Created by Shreyas Pawar</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      margin: 0; background: #0b0d14; color: #f1f5f9;
-      display: flex; flex-direction: column; height: 100vh;
-    }
-    header {
-      padding: 16px 24px; background: #131722; border-bottom: 1px solid #1e293b;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .brand {
-      font-size: 20px; font-weight: 700;
-      background: linear-gradient(90deg, #06b6d4, #a855f7);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .status { font-size: 13px; color: #94a3b8; }
-    .config-bar {
-      display: flex; gap: 8px; padding: 10px 24px; background: #0f131d;
-      border-bottom: 1px solid #1e293b; flex-wrap: wrap;
-    }
-    .config-bar input {
-      background: #1e293b; border: 1px solid #334155; color: #fff;
-      padding: 6px 10px; border-radius: 6px; font-size: 12px; flex: 1; min-width: 180px;
-    }
-    #chat-box {
-      flex: 1; overflow-y: auto; padding: 24px;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .msg {
-      max-width: 75%; padding: 12px 16px; border-radius: 14px;
-      line-height: 1.5; font-size: 15px;
-    }
-    .user { align-self: flex-end; background: #4f46e5; color: #fff; }
-    .velnyx { align-self: flex-start; background: #1e293b; border: 1px solid #334155; }
-    .controls {
-      padding: 16px 24px; background: #131722; border-top: 1px solid #1e293b;
-      display: flex; gap: 10px; align-items: center;
-    }
-    #text-input {
-      flex: 1; padding: 12px 16px; border-radius: 10px; border: 1px solid #334155;
-      background: #0b0d14; color: #fff; font-size: 15px;
-    }
-    button {
-      padding: 12px 16px; border-radius: 10px; border: none; font-weight: 600;
-      cursor: pointer; transition: 0.2s;
-    }
-    .btn-send { background: #06b6d4; color: #0b0d14; }
-    .btn-mic { background: #a855f7; color: #fff; }
-    .btn-mic.listening { background: #ef4444; animation: pulse 1.2s infinite; }
-    .btn-stop { background: #334155; color: #f87171; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { background: #070b14; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
+    .top-bar { background: #0f172a; padding: 8px 12px; display: flex; gap: 6px; border-bottom: 1px solid #1e293b; flex-wrap: wrap; }
+    .top-bar input { background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 6px 8px; border-radius: 6px; font-size: 12px; flex: 1; min-width: 110px; }
+    .header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0f172a, #131c31); border-bottom: 1px solid #1e293b; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .orb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); box-shadow: 0 0 12px #22d3ee; }
+    .brand h1 { font-size: 17px; background: linear-gradient(90deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand small { display: block; font-size: 10px; color: #94a3b8; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+    .clear-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
+    .user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-bottom-right-radius: 4px; }
+    .bot { align-self: flex-start; background: #111827; border: 1px solid #1f2937; color: #f1f5f9; border-bottom-left-radius: 4px; }
+    .bot img { max-width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid #334155; display: block; }
+    .code-card { background: #020617; border: 1px solid #334155; border-radius: 8px; margin: 8px 0; overflow: hidden; }
+    .code-header { background: #1e293b; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
+    .code-header button { background: #334155; color: #f8fafc; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-left: 4px; }
+    pre { padding: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12px; color: #38bdf8; }
+    .controls { background: #0f172a; padding: 10px 12px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; }
+    .input-row { display: flex; gap: 6px; }
+    .input-row input { flex: 1; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
+    button.primary { background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .voice-row { display: flex; gap: 8px; }
+    .voice-row button { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 13px; }
+    .voice-row button.listening { background: #dc2626; border-color: #ef4444; color: #fff; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">VELNYX</div>
-    <div class="status" id="status-text">Ready</div>
-  </header>
-
-  <div class="config-bar">
-    <input id="worker-url" placeholder="Paste Cloudflare Worker URL (https://velnyx-api...workers.dev)" />
-    <input id="app-secret" type="password" placeholder="Paste VELNYX_APP_SECRET" />
-    <input id="user-id" value="user-shreyas" placeholder="User ID" />
+  <div class="top-bar">
+    <input id="workerUrl" placeholder="https://velnyx-api...workers.dev" />
+    <input id="appSecret" type="password" placeholder="VELNYX_APP_SECRET" />
+    <input id="userId" value="user-shreyas" placeholder="User ID" />
   </div>
 
-  <div id="chat-box">
-    <div class="msg velnyx">Hello! I am Velnyx. Click <b>Listen</b> or type a command below.</div>
+  <div class="header">
+    <div class="brand">
+      <div class="orb"></div>
+      <div>
+        <h1>Velnyx AI</h1>
+        <small>Created by Shreyas Pawar</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="clear-btn" onclick="clearMemory()">New Chat</button>
+      <span id="statusText" class="badge">Ready</span>
+    </div>
+  </div>
+
+  <div id="chat" class="chat">
+    <div class="msg bot">Hello Shreyas! I am Velnyx, created by Shreyas Pawar. Ask me anything, search live news, generate images (say "draw a futuristic city"), or ask me to write code and documents.</div>
   </div>
 
   <div class="controls">
-    <button class="btn-mic" id="mic-btn" onclick="toggleListening()">🎙️ Listen</button>
-    <button class="btn-stop" onclick="stopSpeaking()">⏹️ Interrupt</button>
-    <input id="text-input" placeholder="Ask Velnyx anything..." onkeydown="if(event.key==='Enter') sendCommand()" />
-    <button class="btn-send" onclick="sendCommand()">Send</button>
+    <div class="input-row">
+      <input id="promptInput" placeholder="Ask Velnyx anything or say 'draw a cyberpunk car'..." onkeydown="if(event.key==='Enter') sendCommand()" />
+      <button class="primary" onclick="sendCommand()">Send</button>
+    </div>
+    <div class="voice-row">
+      <button id="micBtn" onclick="toggleListening()">🎙️ Listen</button>
+      <button onclick="stopSpeaking()">⏹️ Stop Voice</button>
+    </div>
   </div>
 
   <script>
-    const sessionId = "session-" + Math.random().toString(36).substring(2, 10);
-    const chatBox = document.getElementById("chat-box");
-    const statusText = document.getElementById("status-text");
-    const micBtn = document.getElementById("mic-btn");
-    const textInput = document.getElementById("text-input");
+    const workerInput = document.getElementById("workerUrl");
+    const secretInput = document.getElementById("appSecret");
+    const userInput = document.getElementById("userId");
+    const chatBox = document.getElementById("chat");
+    const promptInput = document.getElementById("promptInput");
+    const statusText = document.getElementById("statusText");
+    const micBtn = document.getElementById("micBtn");
 
-    document.getElementById("worker-url").value = localStorage.getItem("velnyx_url") || "";
-    document.getElementById("app-secret").value = localStorage.getItem("velnyx_secret") || "";
+    workerInput.value = localStorage.getItem("velnyx_url") || "https://workers.dev";
+    secretInput.value = localStorage.getItem("velnyx_secret") || "";
+    userInput.value = localStorage.getItem("velnyx_user") || "user-shreyas";
 
-    function addMessage(text, sender) {
-      const div = document.createElement("div");
-      div.className = "msg " + sender;
-      div.textContent = text;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    let conversationHistory = [];
+    let selectedFemaleVoice = null;
+
+    function loadFemaleVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const preferred = ["Neerja", "Heera", "Zira", "Aria", "Jenny", "Samantha", "Google UK English Female", "Female"];
+      for (const name of preferred) {
+        const match = voices.find((v) => v.name.toLowerCase().includes(name.toLowerCase()));
+        if (match) { selectedFemaleVoice = match; return; }
+      }
     }
+    window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+    loadFemaleVoice();
 
     function speak(text) {
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.02;
-      utterance.onstart = () => { statusText.textContent = "Speaking..."; };
-      utterance.onend = () => { statusText.textContent = isListening ? "Listening for 'Hey Velnyx'..." : "Ready"; };
+      if (!selectedFemaleVoice) loadFemaleVoice();
+      const spokenOnly = text.replace(/```[\s\(\S\)]*?```/g, "I have written the code on your screen.").replace(/[*#_`~>•]/g, "").replace(/Velnyx/gi, "Vell-nix").replace(/\s+/g, " ").trim();
+      const utterance = new SpeechSynthesisUtterance(spokenOnly.slice(0, 500));
+      if (selectedFemaleVoice) utterance.voice = selectedFemaleVoice;
+      utterance.pitch = 1.0;
+      utterance.rate = 0.97;
       window.speechSynthesis.speak(utterance);
     }
 
     function stopSpeaking() {
-      window.speechSynthesis.cancel();
-      statusText.textContent = "Interrupted";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
-    async function sendCommand(voiceText = null) {
-      const message = (voiceText || textInput.value).trim();
-      if (!message) return;
+    function clearMemory() {
+      conversationHistory = [];
+      chatBox.innerHTML = '<div class="msg bot">Memory cleared. How can I help you next?</div>';
+    }
 
-      stopSpeaking();
-      if (!voiceText) textInput.value = "";
-      addMessage(message, "user");
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatMessage(text) {
+      const parts = text.split(/(```[\s\(\S\)]*?```)/g);
+      return parts.map((part) => {
+        if (part.startsWith("```") && part.endsWith("```")) {
+          const lines = part.slice(3, -3).split("\n");
+          const lang = lines[0].trim() || "txt";
+          const code = lines.slice(1).join("\n");
+          const id = "code_" + Math.random().toString(36).slice(2, 8);
+          return `<div class="code-card"><div class="code-header"><span>${escapeHtml(lang)}</span><div><button onclick="copyCode('${id}')">Copy</button><button onclick="downloadCode('${id}', '${escapeHtml(lang)}')">Download</button></div></div><pre id="${id}">${escapeHtml(code)}</pre></div>`;
+        }
+        return escapeHtml(part);
+      }).join("");
+    }
+
+    function copyCode(id) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      statusText.textContent = "Copied!";
+      setTimeout(() => (statusText.textContent = "Ready"), 1500);
+    }
+
+    function downloadCode(id, ext) {
+      const content = document.getElementById(id).innerText;
+      const map = { python: "py", javascript: "js", html: "html", css: "css", json: "json", markdown: "md" };
+      const fileExt = map[ext.toLowerCase()] || ext.toLowerCase() || "txt";
+      const blob = new Blob([content], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `velnyx-output.${fileExt}`;
+      a.click();
+    }
+
+    function appendMessage(text, sender, imageUrl = null) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      if (sender === "bot") {
+        div.innerHTML = formatMessage(text);
+        if (imageUrl) {
+          const img = document.createElement("img");
+          img.src = imageUrl;
+          img.alt = "Velnyx Generated Image";
+          div.appendChild(img);
+        }
+      } else {
+        div.textContent = text;
+      }
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendCommand(overrideText = null) {
+      const text = (overrideText || promptInput.value).trim();
+      if (!text) return;
+
+      let url = workerInput.value.trim();
+      if (url && !url.startsWith("http")) url = "https://" + url;
+      const secret = secretInput.value.trim();
+      const userId = userInput.value.trim() || "user-shreyas";
+
+      localStorage.setItem("velnyx_url", url);
+      localStorage.setItem("velnyx_secret", secret);
+      localStorage.setItem("velnyx_user", userId);
+
+      appendMessage(text, "user");
+      if (!overrideText) promptInput.value = "";
+      statusText.textContent = "Thinking...";
 
       if (!navigator.onLine) {
         const offlineMsg = "I am currently offline. Please check your internet connection and try again.";
-        addMessage(offlineMsg, "velnyx");
+        appendMessage(offlineMsg, "bot");
         speak(offlineMsg);
+        statusText.textContent = "Offline";
         return;
       }
-
-      const workerUrl = document.getElementById("worker-url").value.trim();
-      const appSecret = document.getElementById("app-secret").value.trim();
-      const userId = document.getElementById("user-id").value.trim() || "guest-user";
-
-      if (!workerUrl || !appSecret) {
-        addMessage("Please enter your Cloudflare Worker URL and VELNYX_APP_SECRET in the top bar first.", "velnyx");
-        return;
-      }
-
-      localStorage.setItem("velnyx_url", workerUrl);
-      localStorage.setItem("velnyx_secret", appSecret);
-      statusText.textContent = "Thinking...";
 
       try {
-        const res = await fetch(workerUrl, {
+        const res = await fetch(url, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-App-Secret": appSecret,
-            "X-Request-Timestamp": Math.floor(Date.now() / 1000).toString()
-          },
-          body: JSON.stringify({
-            message: message,
-            user_id: userId,
-            device: "laptop",
-            session_id: sessionId
-          })
+          headers: { "Content-Type": "application/json", "X-Velnyx-Secret": secret },
+          body: JSON.stringify({ message: text, user_id: userId, device: "desktop", history: conversationHistory })
         });
-
         const data = await res.json();
         const reply = data.answer || data.error || "No response received.";
-        addMessage(reply, "velnyx");
+
+        conversationHistory.push({ role: "user", text });
+        conversationHistory.push({ role: "assistant", text: reply });
+        if (conversationHistory.length > 12) conversationHistory = conversationHistory.slice(-12);
+
+        appendMessage(reply, "bot", data.image_url || null);
         speak(reply);
+        statusText.textContent = "Ready";
       } catch (err) {
-        const errMsg = "Unable to reach Velnyx server. Please verify your Worker URL.";
-        addMessage(errMsg, "velnyx");
+        const errMsg = "Unable to reach Velnyx server. Please verify your Worker URL and internet connection.";
+        appendMessage(errMsg, "bot");
         speak(errMsg);
+        statusText.textContent = "Error";
       }
     }
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
-    let isListening = false;
-
+    let listening = false;
     if (SpeechRecognition) {
       recognition = new SpeechRecognition();
-      recognition.continuous = true;
-      recognition.interimResults = false;
-      recognition.lang = "en-US";
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[event.results.length - 1][0].transcript.trim();
-        const lower = transcript.toLowerCase();
-
-        if (window.speechSynthesis.speaking) {
-          stopSpeaking();
-        }
-
-        if (lower.startsWith("hey velnyx")) {
-          const command = transcript.replace(/^hey\s+velnyx[,.\s]*/i, "").trim();
-          if (command) {
-            sendCommand(command);
-          } else {
-            speak("Yes, I am listening.");
-          }
-        } else {
-          sendCommand(transcript);
-        }
+      recognition.lang = "en-IN";
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        sendCommand(transcript);
       };
-
-      recognition.onerror = (e) => {
-        statusText.textContent = "Mic error: " + e.error;
-      };
-
       recognition.onend = () => {
-        if (isListening) recognition.start();
+        listening = false;
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ Listen";
       };
     }
 
     function toggleListening() {
+      stopSpeaking();
       if (!recognition) {
-        alert("Speech recognition is not supported in this browser. Please use Chrome or Edge.");
+        appendMessage("Voice input is unavailable in this window. Please type your command below.", "bot");
         return;
       }
-      isListening = !isListening;
-      if (isListening) {
-        recognition.start();
+      if (!listening) {
+        listening = true;
         micBtn.classList.add("listening");
-        micBtn.textContent = "🛑 Stop Listening";
-        statusText.textContent = "Listening for 'Hey Velnyx'...";
+        micBtn.textContent = "🔴 Listening...";
+        recognition.start();
       } else {
         recognition.stop();
-        micBtn.classList.remove("listening");
-        micBtn.textContent = "🎙️ Listen";
-        statusText.textContent = "Ready";
       }
     }
-      let selectedFemaleVoice = null;
-
-function loadFemaleVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return;
-
-  const preferredNames = [
-    "Neerja",
-    "Heera",
-    "Zira",
-    "Aria",
-    "Jenny",
-    "Samantha",
-    "Google UK English Female",
-    "Female"
-  ];
-
-  for (const name of preferredNames) {
-    const match = voices.find((v) => v.name.toLowerCase().includes(name.toLowerCase()));
-    if (match) {
-      selectedFemaleVoice = match;
-      return;
-    }
-  }
-}
-
-window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
-loadFemaleVoice();
-
-function speak(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  if (!selectedFemaleVoice) loadFemaleVoice();
-
-  const cleanText = text
-    .replace(/[*#_`~>•]/g, "")
-    .replace(/\s+/g, " ")
-    .replace(/Velnyx/gi, "Vell-nix")
-    .trim();
-
-  const utterance = new SpeechSynthesisUtterance(cleanText);
-  if (selectedFemaleVoice) {
-    utterance.voice = selectedFemaleVoice;
-  }
-  utterance.pitch = 1.0;
-  utterance.rate = 0.96;
-  window.speechSynthesis.speak(utterance);
-}
   </script>
 </body>
 </html>
