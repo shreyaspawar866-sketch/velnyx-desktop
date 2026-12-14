@@ -258,12 +258,18 @@ function speak(text) {
   window.speechSynthesis.cancel();
   if (!selectedFemaleVoice) loadFemaleVoice();
 
-  const utterance = new SpeechSynthesisUtterance(text);
+  const cleanText = text
+    .replace(/[*#_`~>•]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/Velnyx/gi, "Vell-nix")
+    .trim();
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
   if (selectedFemaleVoice) {
     utterance.voice = selectedFemaleVoice;
   }
-  utterance.pitch = 1.08;
-  utterance.rate = 1.0;
+  utterance.pitch = 1.0;
+  utterance.rate = 0.96;
   window.speechSynthesis.speak(utterance);
 }
   </script>
