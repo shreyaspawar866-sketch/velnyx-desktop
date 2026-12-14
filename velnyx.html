@@ -224,6 +224,48 @@
         statusText.textContent = "Ready";
       }
     }
+      let selectedFemaleVoice = null;
+
+function loadFemaleVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+
+  const preferredNames = [
+    "Neerja",
+    "Heera",
+    "Zira",
+    "Aria",
+    "Jenny",
+    "Samantha",
+    "Google UK English Female",
+    "Female"
+  ];
+
+  for (const name of preferredNames) {
+    const match = voices.find((v) => v.name.toLowerCase().includes(name.toLowerCase()));
+    if (match) {
+      selectedFemaleVoice = match;
+      return;
+    }
+  }
+}
+
+window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+loadFemaleVoice();
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  if (!selectedFemaleVoice) loadFemaleVoice();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  if (selectedFemaleVoice) {
+    utterance.voice = selectedFemaleVoice;
+  }
+  utterance.pitch = 1.08;
+  utterance.rate = 1.0;
+  window.speechSynthesis.speak(utterance);
+}
   </script>
 </body>
 </html>
