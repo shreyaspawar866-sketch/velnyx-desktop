@@ -22,6 +22,8 @@ jobs:
           node-version: 20
       - uses: dtolnay/rust-toolchain@stable
       - run: npm install
+      - run: mkdir -p dist && cp velnyx.html dist/index.html
+      - run: npx tauri icon icon.png
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
