@@ -5,6 +5,9 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -18,19 +21,20 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
 
       - name: Prepare Web Assets
         run: |
           mkdir -p www
           cp velnyx.html www/index.html
           cp icon.png www/icon.png
-          cp manifest.json www/manifest.json
+          [ -f manifest.json ] && cp manifest.json www/manifest.json || true
 
       - name: Initialize Capacitor Android
         run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
           npx cap init "Velnyx AI" "com.shreyaspawar.velnyx" --web-dir=www
           npx cap add android
           npx cap sync android
@@ -41,7 +45,13 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK to Release
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Velnyx-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Attach APK to Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
