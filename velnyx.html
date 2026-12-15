@@ -18,21 +18,31 @@
     .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
     .clear-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
     .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .msg { max-width: 86%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
+    .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
     .user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-bottom-right-radius: 4px; }
     .bot { align-self: flex-start; background: #111827; border: 1px solid #1f2937; color: #f1f5f9; border-bottom-left-radius: 4px; }
-    .bot img { max-width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid #334155; display: block; }
+    .msg img, .bot video { max-width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid #334155; display: block; }
+    .media-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .media-actions button { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
     .code-card { background: #020617; border: 1px solid #334155; border-radius: 8px; margin: 8px 0; overflow: hidden; }
-    .code-header { background: #1e293b; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
-    .code-header button { background: #334155; color: #f8fafc; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-left: 4px; }
+    .doc-card { background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px; margin: 8px 0; overflow: hidden; }
+    .code-header { background: #1e293b; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #e2e8f0; gap: 6px; flex-wrap: wrap; }
+    .code-header button { background: #334155; color: #f8fafc; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-left: 4px; }
     pre { padding: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12px; color: #38bdf8; }
+    .doc-body { padding: 12px; font-size: 13px; color: #f8fafc; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
     .controls { background: #0f172a; padding: 10px 12px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; }
+    .preview-strip { display: none; align-items: center; gap: 10px; background: #1e293b; padding: 6px 10px; border-radius: 8px; border: 1px solid #38bdf8; font-size: 12px; }
+    .preview-strip img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; }
+    .preview-strip button { margin-left: auto; background: #dc2626; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
     .input-row { display: flex; gap: 6px; }
-    .input-row input { flex: 1; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
+    .input-row input[type="text"] { flex: 1; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
     button.primary { background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-    .voice-row { display: flex; gap: 8px; }
-    .voice-row button { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 13px; }
+    .voice-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .voice-row button { flex: 1; min-width: 90px; padding: 8px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 12px; }
     .voice-row button.listening { background: #dc2626; border-color: #ef4444; color: #fff; }
+    .cam-modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.92); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+    .cam-modal video { width: 100%; max-width: 440px; border-radius: 12px; border: 2px solid #38bdf8; }
+    .cam-btns { display: flex; gap: 10px; }
   </style>
 </head>
 <body>
@@ -57,17 +67,33 @@
   </div>
 
   <div id="chat" class="chat">
-    <div class="msg bot">Hello Shreyas! I am Velnyx, created by Shreyas Pawar. Ask me anything, search live news, generate images (say "draw a futuristic city"), or ask me to write code and documents.</div>
+    <div class="msg bot">Hello Shreyas! I am Velnyx, created by Shreyas Pawar. Ask me anything, say "draw a futuristic cyberpunk car" for images, "generate a video of a neon city" for videos, "create a resume document" for Word/PDF files, or attach/click a photo to edit it with your prompt!</div>
+  </div>
+
+  <div id="camModal" class="cam-modal">
+    <video id="camFeed" autoplay playsinline></video>
+    <div class="cam-btns">
+      <button class="primary" onclick="snapPhoto()">📸 Capture Photo</button>
+      <button class="clear-btn" onclick="closeCamera()">Cancel</button>
+    </div>
   </div>
 
   <div class="controls">
+    <div id="previewStrip" class="preview-strip">
+      <img id="previewThumb" src="" alt="Attached" />
+      <span>Photo attached — type an edit prompt (e.g., "make background a futuristic city")</span>
+      <button onclick="clearAttachment()">Remove</button>
+    </div>
     <div class="input-row">
-      <input id="promptInput" placeholder="Ask Velnyx anything or say 'draw a cyberpunk car'..." onkeydown="if(event.key==='Enter') sendCommand()" />
+      <input id="photoPicker" type="file" accept="image/*" style="display:none" onchange="handleFileUpload(event)" />
+      <input id="promptInput" type="text" placeholder="Message Velnyx, or attach/click a photo to edit..." onkeydown="if(event.key==='Enter') sendCommand()" />
       <button class="primary" onclick="sendCommand()">Send</button>
     </div>
     <div class="voice-row">
+      <button onclick="document.getElementById('photoPicker').click()">🖼️ Photo</button>
+      <button onclick="openCamera()">📸 Camera</button>
       <button id="micBtn" onclick="toggleListening()">🎙️ Listen</button>
-      <button onclick="stopSpeaking()">⏹️ Stop Voice</button>
+      <button onclick="stopSpeaking()">⏹️ Stop</button>
     </div>
   </div>
 
@@ -85,9 +111,74 @@
     userInput.value = localStorage.getItem("velnyx_user") || "user-shreyas";
 
     let conversationHistory = [];
+    let attachedImageBase64 = null;
+    let camStream = null;
     let selectedFemaleVoice = null;
 
-    function loadFemaleVoice() {
+    function resizeImageToDataUrl(img, maxDim = 512) {
+      const canvas = document.createElement("canvas");
+      let w = img.width;
+      let h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL("image/jpeg", 0.85);
+    }
+
+    function setAttachment(dataUrl) {
+      attachedImageBase64 = dataUrl;
+      document.getElementById("previewThumb").src = dataUrl;
+      document.getElementById("previewStrip").style.display = "flex";
+      promptInput.focus();
+    }
+
+    function clearAttachment() {
+      attachedImageBase64 = null;
+      document.getElementById("previewStrip").style.display = "none";
+      document.getElementById("photoPicker").value = "";
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => setAttachment(resizeImageToDataUrl(img, 512));
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openCamera() {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById("camFeed").srcObject = camStream;
+        document.getElementById("camModal").style.display = "flex";
+      } catch (err) {
+        appendMessage("Camera access was blocked or unavailable on this device. Please use the Photo upload button instead.", "bot");
+      }
+    }
+
+    function snapPhoto() {
+      const video = document.getElementById("camFeed");
+      const dataUrl = resizeImageToDataUrl(video, 512);
+      setAttachment(dataUrl);
+      closeCamera();
+    }
+
+    function closeCamera() {
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      document.getElementById("camModal").style.display = "none";
+    }
+   function loadFemaleVoice() {
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
       const preferred = ["Neerja", "Heera", "Zira", "Aria", "Jenny", "Samantha", "Google UK English Female", "Female"];
@@ -103,7 +194,14 @@
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       if (!selectedFemaleVoice) loadFemaleVoice();
-      const spokenOnly = text.replace(/```[\s\(\S\)]*?```/g, "I have written the code on your screen.").replace(/[*#_`~>•]/g, "").replace(/Velnyx/gi, "Vell-nix").replace(/\s+/g, " ").trim();
+      const spokenOnly = text
+        .replace(/```doc[\s\(\S\)]*?```/g, "I have created your downloadable document on screen.")
+        .replace(/```csv[\s\(\S\)]*?```/g, "I have created your downloadable spreadsheet on screen.")
+        .replace(/```[\s\(\S\)]*?```/g, "I have written the code on your screen.")
+        .replace(/[*#_`~>•]/g, "")
+        .replace(/Velnyx/gi, "Vell-nix")
+        .replace(/\s+/g, " ")
+        .trim();
       const utterance = new SpeechSynthesisUtterance(spokenOnly.slice(0, 500));
       if (selectedFemaleVoice) utterance.voice = selectedFemaleVoice;
       utterance.pitch = 1.0;
@@ -117,6 +215,7 @@
 
     function clearMemory() {
       conversationHistory = [];
+      clearAttachment();
       chatBox.innerHTML = '<div class="msg bot">Memory cleared. How can I help you next?</div>';
     }
 
@@ -129,10 +228,17 @@
       return parts.map((part) => {
         if (part.startsWith("```") && part.endsWith("```")) {
           const lines = part.slice(3, -3).split("\n");
-          const lang = lines[0].trim() || "txt";
-          const code = lines.slice(1).join("\n");
-          const id = "code_" + Math.random().toString(36).slice(2, 8);
-          return `<div class="code-card"><div class="code-header"><span>${escapeHtml(lang)}</span><div><button onclick="copyCode('${id}')">Copy</button><button onclick="downloadCode('${id}', '${escapeHtml(lang)}')">Download</button></div></div><pre id="${id}">${escapeHtml(code)}</pre></div>`;
+          const lang = lines[0].trim().toLowerCase() || "txt";
+          const content = lines.slice(1).join("\n");
+          const id = "item_" + Math.random().toString(36).slice(2, 8);
+
+          if (lang === "doc" || lang === "document") {
+            return `<div class="doc-card"><div class="code-header"><span>📄 Velnyx Document</span><div><button onclick="downloadWord('${id}')">Download Word (.doc)</button><button onclick="printDoc('${id}')">Save PDF</button><button onclick="copyCode('${id}')">Copy</button></div></div><div id="${id}" class="doc-body">${escapeHtml(content)}</div></div>`;
+          }
+          if (lang === "csv") {
+            return `<div class="doc-card"><div class="code-header"><span>📊 Velnyx Spreadsheet (.csv)</span><div><button onclick="downloadCode('${id}', 'csv')">Download Excel (.csv)</button><button onclick="copyCode('${id}')">Copy</button></div></div><pre id="${id}">${escapeHtml(content)}</pre></div>`;
+          }
+          return `<div class="code-card"><div class="code-header"><span>${escapeHtml(lang)}</span><div><button onclick="copyCode('${id}')">Copy</button><button onclick="downloadCode('${id}', '${escapeHtml(lang)}')">Download</button></div></div><pre id="${id}">${escapeHtml(content)}</pre></div>`;
         }
         return escapeHtml(part);
       }).join("");
@@ -146,28 +252,129 @@
 
     function downloadCode(id, ext) {
       const content = document.getElementById(id).innerText;
-      const map = { python: "py", javascript: "js", html: "html", css: "css", json: "json", markdown: "md" };
+      const map = { python: "py", javascript: "js", html: "html", css: "css", json: "json", markdown: "md", csv: "csv" };
       const fileExt = map[ext.toLowerCase()] || ext.toLowerCase() || "txt";
-      const blob = new Blob([content], { type: "text/plain" });
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `velnyx-output.${fileExt}`;
       a.click();
     }
 
-    function appendMessage(text, sender, imageUrl = null) {
+    function downloadWord(id) {
+      const text = document.getElementById(id).innerText;
+      const htmlContent = `<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.6;">${escapeHtml(text).replace(/\n/g, "<br/>")}<p style="color:#666;font-size:11px;margin-top:24px;">Generated by Velnyx AI — Created by Shreyas Pawar</p></body></html>`;
+      const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Velnyx-Document.doc";
+      a.click();
+    }
+
+    function printDoc(id) {
+      const text = document.getElementById(id).innerText;
+      const win = window.open("", "_blank");
+      win.document.write(`<html><head><title>Velnyx Document</title></head><body style="font-family:Segoe UI,sans-serif;padding:32px;line-height:1.6;">${escapeHtml(text).replace(/\n/g, "<br/>")}</body></html>`);
+      win.document.close();
+      win.print();
+    }
+
+    function downloadDataUrl(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+    }
+
+    async function buildVideoFromFrames(frameUrls) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 640;
+      canvas.height = 640;
+      const ctx = canvas.getContext("2d");
+
+      const imgs = await Promise.all(
+        frameUrls.map((src) => new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = src;
+        }))
+      );
+
+      const stream = canvas.captureStream(24);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise((resolve) => {
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          resolve(URL.createObjectURL(blob));
+        };
+      });
+
+      recorder.start();
+      const framesPerSlide = 48;
+      for (let s = 0; s < imgs.length; s++) {
+        for (let f = 0; f < framesPerSlide; f++) {
+          const scale = 1 + (f / framesPerSlide) * 0.12;
+          const w = canvas.width * scale;
+          const h = canvas.height * scale;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(imgs[s], (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          await new Promise((r) => setTimeout(r, 40));
+        }
+      }
+      recorder.stop();
+      return await done;
+    }
+
+    async function appendMessage(text, sender, imageUrl = null, videoFrames = null) {
       const div = document.createElement("div");
       div.className = `msg ${sender}`;
       if (sender === "bot") {
         div.innerHTML = formatMessage(text);
+
         if (imageUrl) {
           const img = document.createElement("img");
           img.src = imageUrl;
           img.alt = "Velnyx Generated Image";
           div.appendChild(img);
+
+          const actions = document.createElement("div");
+          actions.className = "media-actions";
+          const dlBtn = document.createElement("button");
+          dlBtn.textContent = "⬇️ Download Image";
+          dlBtn.onclick = () => downloadDataUrl(imageUrl, "velnyx-image.jpg");
+          actions.appendChild(dlBtn);
+          div.appendChild(actions);
+        }
+
+        if (Array.isArray(videoFrames) && videoFrames.length > 0) {
+          statusText.textContent = "Rendering Video...";
+          const videoUrl = await buildVideoFromFrames(videoFrames);
+          const vid = document.createElement("video");
+          vid.src = videoUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.loop = true;
+          div.appendChild(vid);
+
+          const actions = document.createElement("div");
+          actions.className = "media-actions";
+          const dlBtn = document.createElement("button");
+          dlBtn.textContent = "⬇️ Download Video (.webm)";
+          dlBtn.onclick = () => downloadDataUrl(videoUrl, "velnyx-video.webm");
+          actions.appendChild(dlBtn);
+          div.appendChild(actions);
         }
       } else {
         div.textContent = text;
+        if (imageUrl) {
+          const img = document.createElement("img");
+          img.src = imageUrl;
+          img.alt = "Uploaded Photo";
+          div.appendChild(img);
+        }
       }
       chatBox.appendChild(div);
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -175,7 +382,8 @@
 
     async function sendCommand(overrideText = null) {
       const text = (overrideText || promptInput.value).trim();
-      if (!text) return;
+      const photoToSend = attachedImageBase64;
+      if (!text && !photoToSend) return;
 
       let url = workerInput.value.trim();
       if (url && !url.startsWith("http")) url = "https://" + url;
@@ -186,13 +394,14 @@
       localStorage.setItem("velnyx_secret", secret);
       localStorage.setItem("velnyx_user", userId);
 
-      appendMessage(text, "user");
+      await appendMessage(text || "Edit this photo", "user", photoToSend);
       if (!overrideText) promptInput.value = "";
-      statusText.textContent = "Thinking...";
+      clearAttachment();
+      statusText.textContent = "Creating...";
 
       if (!navigator.onLine) {
         const offlineMsg = "I am currently offline. Please check your internet connection and try again.";
-        appendMessage(offlineMsg, "bot");
+        await appendMessage(offlineMsg, "bot");
         speak(offlineMsg);
         statusText.textContent = "Offline";
         return;
@@ -202,21 +411,29 @@
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Velnyx-Secret": secret },
-          body: JSON.stringify({ message: text, user_id: userId, device: "desktop", history: conversationHistory })
+          body: JSON.stringify({
+            message: text,
+            user_id: userId,
+            device: "desktop",
+            image: photoToSend,
+            history: conversationHistory
+          })
         });
         const data = await res.json();
         const reply = data.answer || data.error || "No response received.";
 
-        conversationHistory.push({ role: "user", text });
-        conversationHistory.push({ role: "assistant", text: reply });
-        if (conversationHistory.length > 12) conversationHistory = conversationHistory.slice(-12);
+        if (!photoToSend) {
+          conversationHistory.push({ role: "user", text });
+          conversationHistory.push({ role: "assistant", text: reply });
+          if (conversationHistory.length > 12) conversationHistory = conversationHistory.slice(-12);
+        }
 
-        appendMessage(reply, "bot", data.image_url || null);
+        await appendMessage(reply, "bot", data.image_url || null, data.video_frames || null);
         speak(reply);
         statusText.textContent = "Ready";
       } catch (err) {
         const errMsg = "Unable to reach Velnyx server. Please verify your Worker URL and internet connection.";
-        appendMessage(errMsg, "bot");
+        await appendMessage(errMsg, "bot");
         speak(errMsg);
         statusText.textContent = "Error";
       }
