@@ -1,0 +1,18 @@
+{
+  "name": "Velnyx AI",
+  "short_name": "Velnyx",
+  "description": "Velnyx AI Assistant — Created by Shreyas Pawar",
+  "start_url": "./velnyx.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
