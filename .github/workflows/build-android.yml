@@ -23,22 +23,18 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Prepare Web Assets
+      - name: Build Android APK with Capacitor
         run: |
-          mkdir -p www
-          cp velnyx.html www/index.html
-          cp icon.png www/icon.png
-          [ -f manifest.json ] && cp manifest.json www/manifest.json || true
-
-      - name: Initialize Capacitor Android
-        run: |
-          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+          mkdir -p android-build/www
+          cp velnyx.html android-build/www/index.html
+          cp icon.png android-build/www/icon.png
+          [ -f manifest.json ] && cp manifest.json android-build/www/manifest.json || true
+          cd android-build
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Velnyx AI" "com.shreyaspawar.velnyx" --web-dir=www
           npx cap add android
           npx cap sync android
-
-      - name: Build Debug APK
-        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -47,12 +43,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Velnyx-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android-build/android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Attach APK to Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: android-build/android/app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
