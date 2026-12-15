@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#070b14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,53 +12,46 @@
   <link rel="apple-touch-icon" href="icon.png" />
   <title>Velnyx AI — Created by Shreyas Pawar</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
-    body { background: #070b14; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
-    .top-bar { background: #0f172a; padding: 8px 12px; display: flex; gap: 6px; border-bottom: 1px solid #1e293b; flex-wrap: wrap; }
-    .top-bar input { background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 6px 8px; border-radius: 6px; font-size: 12px; flex: 1; min-width: 110px; }
-    .header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0f172a, #131c31); border-bottom: 1px solid #1e293b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { background: #070b14; color: #e2e8f0; height: 100%; height: 100dvh; overflow: hidden; }
+    body { display: flex; flex-direction: column; padding-top: max(env(safe-area-inset-top, 0px), 34px); padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px); }
+    .header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0f172a, #131c31); border-bottom: 1px solid #1e293b; flex-shrink: 0; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .orb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #a855f7); box-shadow: 0 0 12px #22d3ee; }
-    .brand h1 { font-size: 17px; background: linear-gradient(90deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand small { display: block; font-size: 10px; color: #94a3b8; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
-    .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
-    .clear-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-    .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
+    .brand h1 { font-size: 18px; background: linear-gradient(90deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand small { display: block; font-size: 11px; color: #94a3b8; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .badge { font-size: 11px; padding: 5px 10px; border-radius: 999px; background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+    .icon-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; -webkit-overflow-scrolling: touch; }
+    .msg { max-width: 88%; padding: 12px 15px; border-radius: 16px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-wrap: break-word; }
     .user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-bottom-right-radius: 4px; }
     .bot { align-self: flex-start; background: #111827; border: 1px solid #1f2937; color: #f1f5f9; border-bottom-left-radius: 4px; }
-    .msg img, .bot video { max-width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid #334155; display: block; }
-    .media-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .media-actions button { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
-    .code-card { background: #020617; border: 1px solid #334155; border-radius: 8px; margin: 8px 0; overflow: hidden; }
+    .msg img, .bot video { max-width: 100%; border-radius: 12px; margin-top: 8px; border: 1px solid #334155; display: block; }
+    .media-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .media-actions button { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 7px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+    .code-card { background: #020617; border: 1px solid #334155; border-radius: 10px; margin: 8px 0; overflow: hidden; }
     .doc-card { background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px; margin: 8px 0; overflow: hidden; }
-    .code-header { background: #1e293b; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #e2e8f0; gap: 6px; flex-wrap: wrap; }
-    .code-header button { background: #334155; color: #f8fafc; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-left: 4px; }
+    .code-header { background: #1e293b; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #e2e8f0; gap: 6px; flex-wrap: wrap; }
+    .code-header button { background: #334155; color: #f8fafc; border: none; padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 11px; margin-left: 4px; }
     pre { padding: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12px; color: #38bdf8; }
     .doc-body { padding: 12px; font-size: 13px; color: #f8fafc; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
-    .controls { background: #0f172a; padding: 10px 12px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; }
-    .preview-strip { display: none; align-items: center; gap: 10px; background: #1e293b; padding: 6px 10px; border-radius: 8px; border: 1px solid #38bdf8; font-size: 12px; }
-    .preview-strip img { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; }
-    .preview-strip button { margin-left: auto; background: #dc2626; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
-    .input-row { display: flex; gap: 6px; }
-    .input-row input[type="text"] { flex: 1; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
-    button.primary { background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-    .voice-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .voice-row button { flex: 1; min-width: 90px; padding: 8px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 12px; }
+    .controls { background: #0f172a; padding: 10px 12px 16px 12px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .preview-strip { display: none; align-items: center; gap: 10px; background: #1e293b; padding: 6px 10px; border-radius: 10px; border: 1px solid #38bdf8; font-size: 12px; }
+    .preview-strip img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+    .preview-strip button { margin-left: auto; background: #dc2626; color: #fff; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 11px; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input[type="text"] { flex: 1; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 15px; outline: none; }
+    button.primary { background: linear-gradient(135deg, #06b6d4, #8b5cf6); color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .voice-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .voice-row button { padding: 12px 6px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 13px; font-weight: 500; touch-action: manipulation; }
     .voice-row button.listening { background: #dc2626; border-color: #ef4444; color: #fff; }
-    .cam-modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.92); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
-    .cam-modal video { width: 100%; max-width: 440px; border-radius: 12px; border: 2px solid #38bdf8; }
-    .cam-btns { display: flex; gap: 10px; }
+    .cam-modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.95); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; }
+    .cam-modal video { width: 100%; max-width: 440px; border-radius: 14px; border: 2px solid #38bdf8; }
+    .cam-btns { display: flex; gap: 12px; }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <input id="workerUrl" placeholder="https://velnyx-api...workers.dev" />
-    <input id="appSecret" type="password" placeholder="VELNYX_APP_SECRET" />
-    <input id="userId" value="user-shreyas" placeholder="User ID" />
-  </div>
-
   <div class="header">
     <div class="brand">
       <div class="orb"></div>
@@ -68,54 +61,50 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="clear-btn" onclick="clearMemory()">New Chat</button>
+      <button class="icon-btn" onclick="clearMemory()">New Chat</button>
       <span id="statusText" class="badge">Ready</span>
     </div>
   </div>
 
   <div id="chat" class="chat">
-    <div class="msg bot">Hello Shreyas! I am Velnyx, created by Shreyas Pawar. Ask me anything, say "draw a futuristic cyberpunk car" for images, "generate a video of a neon city" for videos, "create a resume document" for Word/PDF files, or attach/click a photo to edit it with your prompt!</div>
+    <div class="msg bot">Hello! I am Velnyx, created by Shreyas Pawar. Ask me anything, say "draw a futuristic cyberpunk car" for images, "generate a video of a neon city" for videos, "create a resume document" for Word/PDF files, or attach/click a photo to edit it!</div>
   </div>
 
   <div id="camModal" class="cam-modal">
     <video id="camFeed" autoplay playsinline></video>
     <div class="cam-btns">
-      <button class="primary" onclick="snapPhoto()">📸 Capture Photo</button>
-      <button class="clear-btn" onclick="closeCamera()">Cancel</button>
+      <button class="primary" onclick="snapPhoto()">📸 Capture</button>
+      <button class="icon-btn" onclick="closeCamera()">Cancel</button>
     </div>
   </div>
 
   <div class="controls">
     <div id="previewStrip" class="preview-strip">
       <img id="previewThumb" src="" alt="Attached" />
-      <span>Photo attached — type an edit prompt (e.g., "make background a futuristic city")</span>
+      <span>Photo ready — type what to edit!</span>
       <button onclick="clearAttachment()">Remove</button>
     </div>
     <div class="input-row">
       <input id="photoPicker" type="file" accept="image/*" style="display:none" onchange="handleFileUpload(event)" />
-      <input id="promptInput" type="text" placeholder="Message Velnyx, or attach/click a photo to edit..." onkeydown="if(event.key==='Enter') sendCommand()" />
+      <input id="nativeCamPicker" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleFileUpload(event)" />
+      <input id="promptInput" type="text" placeholder="Message Velnyx..." onkeydown="if(event.key==='Enter') sendCommand()" />
       <button class="primary" onclick="sendCommand()">Send</button>
     </div>
     <div class="voice-row">
-      <button onclick="document.getElementById('photoPicker').click()">🖼️ Photo</button>
-      <button onclick="openCamera()">📸 Camera</button>
-      <button id="micBtn" onclick="toggleListening()">🎙️ Listen</button>
-      <button onclick="stopSpeaking()">⏹️ Stop</button>
+      <button type="button" onclick="document.getElementById('photoPicker').click()">🖼️ Photo</button>
+      <button type="button" onclick="openCamera()">📸 Camera</button>
+      <button type="button" id="micBtn" onclick="toggleListening()">🎙️ Listen</button>
+      <button type="button" onclick="stopSpeaking()">⏹️ Stop</button>
     </div>
   </div>
 
   <script>
-    const workerInput = document.getElementById("workerUrl");
-    const secretInput = document.getElementById("appSecret");
-    const userInput = document.getElementById("userId");
+    const WORKER_URL = "https://velnyx-api.shreyaspawar874.workers.dev";
+    const USER_ID = "user-shreyas";
     const chatBox = document.getElementById("chat");
     const promptInput = document.getElementById("promptInput");
     const statusText = document.getElementById("statusText");
     const micBtn = document.getElementById("micBtn");
-
-    workerInput.value = localStorage.getItem("velnyx_url") || "https://workers.dev";
-    secretInput.value = localStorage.getItem("velnyx_secret") || "";
-    userInput.value = localStorage.getItem("velnyx_user") || "user-shreyas";
 
     let conversationHistory = [];
     let attachedImageBase64 = null;
@@ -124,8 +113,8 @@
 
     function resizeImageToDataUrl(img, maxDim = 512) {
       const canvas = document.createElement("canvas");
-      let w = img.width;
-      let h = img.height;
+      let w = img.width || 512;
+      let h = img.height || 512;
       if (w > maxDim || h > maxDim) {
         if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
         else { w = Math.round((w * maxDim) / h); h = maxDim; }
@@ -147,6 +136,7 @@
       attachedImageBase64 = null;
       document.getElementById("previewStrip").style.display = "none";
       document.getElementById("photoPicker").value = "";
+      document.getElementById("nativeCamPicker").value = "";
     }
 
     function handleFileUpload(e) {
@@ -163,18 +153,25 @@
 
     async function openCamera() {
       try {
-        camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          document.getElementById("nativeCamPicker").click();
+          return;
+        }
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         document.getElementById("camFeed").srcObject = camStream;
         document.getElementById("camModal").style.display = "flex";
       } catch (err) {
-        appendMessage("Camera access was blocked or unavailable on this device. Please use the Photo upload button instead.", "bot");
+        document.getElementById("nativeCamPicker").click();
       }
     }
 
     function snapPhoto() {
       const video = document.getElementById("camFeed");
-      const dataUrl = resizeImageToDataUrl(video, 512);
-      setAttachment(dataUrl);
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth || 512;
+      canvas.height = video.videoHeight || 512;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      setAttachment(canvas.toDataURL("image/jpeg", 0.85));
       closeCamera();
     }
 
@@ -185,7 +182,8 @@
       }
       document.getElementById("camModal").style.display = "none";
     }
-   function loadFemaleVoice() {
+ function loadFemaleVoice() {
+      if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
       const preferred = ["Neerja", "Heera", "Zira", "Aria", "Jenny", "Samantha", "Google UK English Female", "Female"];
@@ -194,8 +192,10 @@
         if (match) { selectedFemaleVoice = match; return; }
       }
     }
-    window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
-    loadFemaleVoice();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+      loadFemaleVoice();
+    }
 
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
@@ -240,10 +240,10 @@
           const id = "item_" + Math.random().toString(36).slice(2, 8);
 
           if (lang === "doc" || lang === "document") {
-            return `<div class="doc-card"><div class="code-header"><span>📄 Velnyx Document</span><div><button onclick="downloadWord('${id}')">Download Word (.doc)</button><button onclick="printDoc('${id}')">Save PDF</button><button onclick="copyCode('${id}')">Copy</button></div></div><div id="${id}" class="doc-body">${escapeHtml(content)}</div></div>`;
+            return `<div class="doc-card"><div class="code-header"><span>📄 Velnyx Document</span><div><button onclick="downloadWord('${id}')">Word (.doc)</button><button onclick="printDoc('${id}')">PDF</button><button onclick="copyCode('${id}')">Copy</button></div></div><div id="${id}" class="doc-body">${escapeHtml(content)}</div></div>`;
           }
           if (lang === "csv") {
-            return `<div class="doc-card"><div class="code-header"><span>📊 Velnyx Spreadsheet (.csv)</span><div><button onclick="downloadCode('${id}', 'csv')">Download Excel (.csv)</button><button onclick="copyCode('${id}')">Copy</button></div></div><pre id="${id}">${escapeHtml(content)}</pre></div>`;
+            return `<div class="doc-card"><div class="code-header"><span>📊 Spreadsheet (.csv)</span><div><button onclick="downloadCode('${id}', 'csv')">Excel (.csv)</button><button onclick="copyCode('${id}')">Copy</button></div></div><pre id="${id}">${escapeHtml(content)}</pre></div>`;
           }
           return `<div class="code-card"><div class="code-header"><span>${escapeHtml(lang)}</span><div><button onclick="copyCode('${id}')">Copy</button><button onclick="downloadCode('${id}', '${escapeHtml(lang)}')">Download</button></div></div><pre id="${id}">${escapeHtml(content)}</pre></div>`;
         }
@@ -281,6 +281,10 @@
     function printDoc(id) {
       const text = document.getElementById(id).innerText;
       const win = window.open("", "_blank");
+      if (!win) {
+        downloadWord(id);
+        return;
+      }
       win.document.write(`<html><head><title>Velnyx Document</title></head><body style="font-family:Segoe UI,sans-serif;padding:32px;line-height:1.6;">${escapeHtml(text).replace(/\n/g, "<br/>")}</body></html>`);
       win.document.close();
       win.print();
@@ -364,6 +368,7 @@
           vid.controls = true;
           vid.autoplay = true;
           vid.loop = true;
+          vid.playsInline = true;
           div.appendChild(vid);
 
           const actions = document.createElement("div");
@@ -392,15 +397,6 @@
       const photoToSend = attachedImageBase64;
       if (!text && !photoToSend) return;
 
-      let url = workerInput.value.trim();
-      if (url && !url.startsWith("http")) url = "https://" + url;
-      const secret = secretInput.value.trim();
-      const userId = userInput.value.trim() || "user-shreyas";
-
-      localStorage.setItem("velnyx_url", url);
-      localStorage.setItem("velnyx_secret", secret);
-      localStorage.setItem("velnyx_user", userId);
-
       await appendMessage(text || "Edit this photo", "user", photoToSend);
       if (!overrideText) promptInput.value = "";
       clearAttachment();
@@ -415,13 +411,13 @@
       }
 
       try {
-        const res = await fetch(url, {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Velnyx-Secret": secret },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: text,
-            user_id: userId,
-            device: "desktop",
+            user_id: USER_ID,
+            device: "mobile",
             image: photoToSend,
             history: conversationHistory
           })
@@ -429,7 +425,7 @@
         const data = await res.json();
         const reply = data.answer || data.error || "No response received.";
 
-        if (!photoToSend) {
+        if (!photoToSend && res.ok) {
           conversationHistory.push({ role: "user", text });
           conversationHistory.push({ role: "assistant", text: reply });
           if (conversationHistory.length > 12) conversationHistory = conversationHistory.slice(-12);
@@ -439,7 +435,7 @@
         speak(reply);
         statusText.textContent = "Ready";
       } catch (err) {
-        const errMsg = "Unable to reach Velnyx server. Please verify your Worker URL and internet connection.";
+        const errMsg = "Connection issue. Please check your internet and try again.";
         await appendMessage(errMsg, "bot");
         speak(errMsg);
         statusText.textContent = "Error";
@@ -466,13 +462,14 @@
     function toggleListening() {
       stopSpeaking();
       if (!recognition) {
-        appendMessage("Voice input is unavailable in this window. Please type your command below.", "bot");
+        promptInput.focus();
+        appendMessage("Tap the mic icon on your phone keyboard to speak, or type your message below.", "bot");
         return;
       }
       if (!listening) {
         listening = true;
         micBtn.classList.add("listening");
-        micBtn.textContent = "🔴 Listening...";
+        micBtn.textContent = "🔴 Listening";
         recognition.start();
       } else {
         recognition.stop();
@@ -481,3 +478,4 @@
   </script>
 </body>
 </html>
+   
